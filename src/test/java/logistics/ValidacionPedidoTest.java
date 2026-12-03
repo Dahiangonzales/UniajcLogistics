@@ -1,16 +1,19 @@
 package logistics;
 
+import java.math.BigDecimal;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
 import logistics.domain.Pedido;
 import logistics.domain.excepciones.ValidacionPedidoException;
 import logistics.validacion.ValidadorCobertura;
 import logistics.validacion.ValidadorFraude;
 import logistics.validacion.ValidadorStock;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-import java.util.Set;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class ValidacionPedidoTest {
 
@@ -84,5 +87,26 @@ public class ValidacionPedidoTest {
         ValidadorFraude fraude = new ValidadorFraude(new BigDecimal("10000"));
 
         assertDoesNotThrow(() -> fraude.validar(pedido));
+    }
+
+    @Test
+    void cadenaSeDetieneEnElPrimerValidadorQueRechaza() {
+        Pedido pedido = new Pedido("P015");
+        pedido.setTotal(new BigDecimal("20000"));
+        pedido.setHistorialCliente(false);
+        pedido.setDestino("Pasto");
+
+        ValidadorStock stock = new ValidadorStock();
+        ValidadorFraude fraude = new ValidadorFraude(new BigDecimal("10000"));
+        ValidadorCobertura cobertura = new ValidadorCobertura(Set.of("Cali", "Bogota"));
+        stock.conectarCon(fraude).conectarCon(cobertura);
+
+        ValidacionPedidoException excepcion = assertThrows(
+                ValidacionPedidoException.class,
+                () -> stock.validar(pedido)
+        );
+
+        assertTrue(excepcion.getMessage().contains("Posible fraude"));
+        assertFalse(excepcion.getMessage().contains("Zona sin cobertura"));
     }
 }

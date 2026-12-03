@@ -1,5 +1,8 @@
 package logistics;
 
+import java.math.BigDecimal;
+import java.util.Set;
+
 import logistics.domain.Pedido;
 import logistics.domain.envio.EnvioExpress;
 import logistics.observadores.AuditoriaLogger;
@@ -8,9 +11,6 @@ import logistics.observadores.ClienteNotificador;
 import logistics.validacion.ValidadorCobertura;
 import logistics.validacion.ValidadorFraude;
 import logistics.validacion.ValidadorStock;
-
-import java.math.BigDecimal;
-import java.util.Set;
 
 public class Application {
 
