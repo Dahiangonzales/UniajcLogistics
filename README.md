@@ -36,9 +36,9 @@ mvn clean test
 
 ## Resultado de las pruebas
 
-El proyecto cuenta con 40 pruebas unitarias que cubren el ciclo de vida del pedido, la validación, las estrategias de envío, los observadores, los comandos reversibles y la extensibilidad del sistema.
+El proyecto cuenta con 41 pruebas unitarias que cubren el ciclo de vida del pedido, la validación, las estrategias de envío, los observadores, los comandos reversibles y la extensibilidad del sistema.
 
 ```text
-Tests run: 40, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
