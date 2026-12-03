@@ -14,7 +14,7 @@ public interface EstadoPedidoState {
 
     void cancelar(Pedido pedido);
 
-    boolean permiteModificacion();
+    void validarModificable();
 
     String nombre();
 }

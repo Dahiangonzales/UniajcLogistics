@@ -43,8 +43,7 @@ public class PendienteState implements EstadoPedidoState {
     }
 
     @Override
-    public boolean permiteModificacion() {
-        return true;
+    public void validarModificable() {
     }
 
     @Override

@@ -129,4 +129,41 @@ public class ComandosReversiblesTest {
             () -> comando.ejecutar()
         );
     }
+
+    @Test
+    void noSePuedeDeshacerCambioDeDireccionEnPedidoEnviado() {
+        Pedido pedido = new Pedido("P-508");
+
+        CambiarDireccionCommand comando =
+            new CambiarDireccionCommand(pedido, "Calle 10 # 5-20");
+        comando.ejecutar();
+
+        pedido.pagar();
+        pedido.preparar();
+        pedido.enviar();
+
+        assertThrows(
+            IllegalStateException.class,
+            () -> comando.undo()
+        );
+    }
+
+    @Test
+    void noSePuedeDeshacerDescuentoEnPedidoEnviado() {
+        Pedido pedido = new Pedido("P-509");
+        pedido.setTotal(new BigDecimal("100000"));
+
+        AplicarDescuentoCommand comando =
+            new AplicarDescuentoCommand(pedido, new BigDecimal("10"));
+        comando.ejecutar();
+
+        pedido.pagar();
+        pedido.preparar();
+        pedido.enviar();
+
+        assertThrows(
+            IllegalStateException.class,
+            () -> comando.undo()
+        );
+    }
 }

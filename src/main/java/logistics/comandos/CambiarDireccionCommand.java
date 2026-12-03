@@ -15,8 +15,8 @@ public class CambiarDireccionCommand implements ComandoPedido {
 
     @Override
     public void ejecutar() {
-        validarModificacion();
-        validarNuevaDireccion();
+        pedido.getEstado().validarModificable();
+        validarDireccion();
 
         direccionAnterior = pedido.getDestino();
         pedido.setDestino(nuevaDireccion);
@@ -24,30 +24,19 @@ public class CambiarDireccionCommand implements ComandoPedido {
 
     @Override
     public void undo() {
+        pedido.getEstado().validarModificable();
+
         if (direccionAnterior == null) {
-            throw new IllegalStateException(
-                "No se puede deshacer un cambio de dirección que nunca fue aplicado."
-            );
+            throw new IllegalStateException("No se puede deshacer un cambio de dirección que nunca fue aplicado.");
         }
 
         pedido.setDestino(direccionAnterior);
         direccionAnterior = null;
     }
 
-    private void validarModificacion() {
-        if (!pedido.getEstado().permiteModificacion()) {
-            throw new IllegalStateException(
-                "No se puede cambiar la dirección de un pedido en estado "
-                    + pedido.getEstado().nombre() + "."
-            );
-        }
-    }
-
-    private void validarNuevaDireccion() {
+    private void validarDireccion() {
         if (nuevaDireccion == null || nuevaDireccion.isBlank()) {
-            throw new IllegalArgumentException(
-                "La nueva dirección no puede estar vacía."
-            );
+            throw new IllegalArgumentException("La nueva dirección no puede estar vacía.");
         }
     }
 }

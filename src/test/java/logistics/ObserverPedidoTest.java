@@ -130,4 +130,18 @@ public class ObserverPedidoTest {
         assertEquals("ENVIADO", eventosRecibidos.get(0));
         assertEquals("ENTREGADO", eventosRecibidos.get(1));
     }
+
+    @Test
+    void auditoriaGuardaEstadoAnteriorYNuevoEnElHistorial() {
+        Pedido pedido = new Pedido("P-106");
+        AuditoriaLogger auditoria = new AuditoriaLogger();
+        pedido.suscribir(auditoria);
+
+        pedido.pagar();
+
+        assertEquals(1, auditoria.getHistorial().size());
+        String registro = auditoria.getHistorial().get(0);
+        assertEquals(true, registro.contains("Estado anterior: Pendiente"));
+        assertEquals(true, registro.contains("Estado nuevo: Pagado"));
+    }
 }

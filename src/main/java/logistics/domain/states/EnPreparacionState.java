@@ -43,8 +43,7 @@ public class EnPreparacionState implements EstadoPedidoState {
     }
 
     @Override
-    public boolean permiteModificacion() {
-        return true;
+    public void validarModificable() {
     }
 
     @Override

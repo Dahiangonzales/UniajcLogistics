@@ -20,42 +20,40 @@ public class AuditoriaLogger implements PedidoObserver {
 
     @Override
     public void alPagar(Pedido pedido) {
-        registrar(pedido, "Pagado");
+        registrar(pedido);
     }
 
     @Override
     public void alPreparar(Pedido pedido) {
-        registrar(pedido, "En Preparación");
+        registrar(pedido);
     }
 
     @Override
     public void alEnviar(Pedido pedido) {
-        registrar(pedido, "Enviado");
+        registrar(pedido);
     }
 
     @Override
     public void alEntregar(Pedido pedido) {
-        registrar(pedido, "Entregado");
+        registrar(pedido);
     }
 
     @Override
     public void alCancelar(Pedido pedido) {
-        registrar(pedido, "Cancelado");
-    }
-
-    private void registrar(Pedido pedido, String estadoNuevo) {
-        String evento = String.format(
-            "[%s] Pedido %s cambió a estado: %s",
-            LocalDateTime.now().format(FORMATO_FECHA),
-            pedido.getId(),
-            estadoNuevo
-        );
-
-        historial.add(evento);
-        System.out.println(evento);
+        registrar(pedido);
     }
 
     public List<String> getHistorial() {
         return new ArrayList<>(historial);
+    }
+
+    private void registrar(Pedido pedido) {
+        String registro = FORMATO_FECHA.format(LocalDateTime.now())
+            + " | Pedido " + pedido.getId()
+            + " | Estado anterior: " + pedido.getEstadoAnterior().nombre()
+            + " | Estado nuevo: " + pedido.getEstado().nombre();
+
+        historial.add(registro);
+        System.out.println(registro);
     }
 }

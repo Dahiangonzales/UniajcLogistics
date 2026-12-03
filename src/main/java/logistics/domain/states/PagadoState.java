@@ -43,8 +43,7 @@ public class PagadoState implements EstadoPedidoState {
     }
 
     @Override
-    public boolean permiteModificacion() {
-        return true;
+    public void validarModificable() {
     }
 
     @Override

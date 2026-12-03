@@ -93,4 +93,30 @@ public class EstrategiaEnvioTest {
             pedido.calcularEnvio()
         );
     }
+
+    @Test
+    void envioEstandarCalculaTarifaConPeso() {
+        Pedido pedido = new Pedido("P-310");
+        pedido.setPesoKg(new BigDecimal("3"));
+
+        pedido.cambiarEstrategiaEnvio(new EnvioEstandar());
+
+        assertEquals(
+            0,
+            new BigDecimal("16000").compareTo(pedido.calcularEnvio())
+        );
+    }
+
+    @Test
+    void envioExpressCalculaTarifaConPrioridad() {
+        Pedido pedido = new Pedido("P-311");
+        pedido.setPesoKg(new BigDecimal("3"));
+
+        pedido.cambiarEstrategiaEnvio(new EnvioExpress());
+
+        assertEquals(
+            0,
+            new BigDecimal("33800.00").compareTo(pedido.calcularEnvio())
+        );
+    }
 }

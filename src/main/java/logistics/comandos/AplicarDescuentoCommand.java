@@ -21,7 +21,7 @@ public class AplicarDescuentoCommand implements ComandoPedido {
 
     @Override
     public void ejecutar() {
-        validarModificacion();
+        pedido.getEstado().validarModificable();
         validarPorcentaje();
 
         totalAnterior = pedido.getTotal();
@@ -38,32 +38,21 @@ public class AplicarDescuentoCommand implements ComandoPedido {
 
     @Override
     public void undo() {
+        pedido.getEstado().validarModificable();
+
         if (totalAnterior == null) {
-            throw new IllegalStateException(
-                "No se puede deshacer un descuento que nunca fue aplicado."
-            );
+            throw new IllegalStateException("No se puede deshacer un descuento que nunca fue aplicado.");
         }
 
         pedido.setTotal(totalAnterior);
         totalAnterior = null;
     }
 
-    private void validarModificacion() {
-        if (!pedido.getEstado().permiteModificacion()) {
-            throw new IllegalStateException(
-                "No se puede aplicar un descuento a un pedido en estado "
-                    + pedido.getEstado().nombre() + "."
-            );
-        }
-    }
-
     private void validarPorcentaje() {
         if (porcentaje == null
                 || porcentaje.compareTo(BigDecimal.ZERO) <= 0
                 || porcentaje.compareTo(CIEN) >= 0) {
-            throw new IllegalArgumentException(
-                "El porcentaje de descuento debe ser mayor a 0 y menor a 100."
-            );
+            throw new IllegalArgumentException("El porcentaje de descuento debe ser mayor a 0 y menor a 100.");
         }
     }
 }

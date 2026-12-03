@@ -4,15 +4,9 @@ import logistics.domain.Pedido;
 
 public class ValidadorStock extends ValidadorPedido {
 
-    private final boolean stockDisponible;
-
-    public ValidadorStock(boolean stockDisponible) {
-        this.stockDisponible = stockDisponible;
-    }
-
     @Override
     protected boolean esValido(Pedido pedido) {
-        return pedido.tieneStockDisponible() && stockDisponible;
+        return pedido.tieneStockDisponible();
     }
 
     @Override

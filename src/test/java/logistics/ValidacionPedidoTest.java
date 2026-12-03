@@ -20,7 +20,7 @@ public class ValidacionPedidoTest {
         pedido.setTotal(new BigDecimal("5000"));
         pedido.setDestino("Cali");
 
-        ValidadorStock stock = new ValidadorStock(true);
+        ValidadorStock stock = new ValidadorStock();
         ValidadorFraude fraude = new ValidadorFraude(new BigDecimal("10000"));
         ValidadorCobertura cobertura = new ValidadorCobertura(Set.of("Cali", "Bogota"));
 
@@ -34,7 +34,7 @@ public class ValidacionPedidoTest {
         Pedido pedido = new Pedido("P011");
         pedido.setStockDisponible(false);
 
-        ValidadorStock stock = new ValidadorStock(false);
+        ValidadorStock stock = new ValidadorStock();
 
         ValidacionPedidoException excepcion = assertThrows(
                 ValidacionPedidoException.class,

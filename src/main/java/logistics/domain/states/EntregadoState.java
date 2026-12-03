@@ -47,8 +47,8 @@ public class EntregadoState implements EstadoPedidoState {
     }
 
     @Override
-    public boolean permiteModificacion() {
-        return false;
+    public void validarModificable() {
+        throw new IllegalStateException("No se puede modificar un pedido que ya fue entregado.");
     }
 
     @Override

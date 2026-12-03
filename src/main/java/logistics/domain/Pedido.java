@@ -13,8 +13,11 @@ public class Pedido {
 
     private final String id;
     private EstadoPedidoState estado;
+    private EstadoPedidoState estadoAnterior;
     private EstrategiaEnvio estrategiaEnvio;
     private BigDecimal total;
+    private BigDecimal pesoKg;
+    private String zona;
     private boolean stockDisponible;
     private boolean historialCliente;
     private String destino;
@@ -23,8 +26,11 @@ public class Pedido {
     public Pedido(String id) {
         this.id = id;
         this.estado = new PendienteState();
+        this.estadoAnterior = this.estado;
         this.estrategiaEnvio = new EnvioEstandar();
         this.total = BigDecimal.ZERO;
+        this.pesoKg = BigDecimal.ONE;
+        this.zona = "Nacional";
         this.stockDisponible = true;
         this.historialCliente = false;
         this.destino = "Cali";
@@ -39,12 +45,32 @@ public class Pedido {
         return estado;
     }
 
+    public EstadoPedidoState getEstadoAnterior() {
+        return estadoAnterior;
+    }
+
     public BigDecimal getTotal() {
         return total;
     }
 
     public void setTotal(BigDecimal total) {
         this.total = total;
+    }
+
+    public BigDecimal getPesoKg() {
+        return pesoKg;
+    }
+
+    public void setPesoKg(BigDecimal pesoKg) {
+        this.pesoKg = pesoKg;
+    }
+
+    public String getZona() {
+        return zona;
+    }
+
+    public void setZona(String zona) {
+        this.zona = zona;
     }
 
     public boolean tieneStockDisponible() {
@@ -76,6 +102,7 @@ public class Pedido {
     }
 
     public void cambiarEstado(EstadoPedidoState nuevoEstado) {
+        this.estadoAnterior = this.estado;
         this.estado = nuevoEstado;
         nuevoEstado.alEntrar(this);
     }
