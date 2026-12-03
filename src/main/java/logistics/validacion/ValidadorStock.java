@@ -3,6 +3,7 @@ package logistics.validacion;
 import logistics.domain.Pedido;
 
 public class ValidadorStock extends ValidadorPedido {
+
     private final boolean stockDisponible;
 
     public ValidadorStock(boolean stockDisponible) {
@@ -11,7 +12,7 @@ public class ValidadorStock extends ValidadorPedido {
 
     @Override
     protected boolean esValido(Pedido pedido) {
-        return stockDisponible;
+        return pedido.tieneStockDisponible() && stockDisponible;
     }
 
     @Override

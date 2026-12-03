@@ -1,6 +1,7 @@
 package logistics;
 
 import logistics.domain.Pedido;
+import logistics.domain.excepciones.ValidacionPedidoException;
 import logistics.validacion.ValidadorCobertura;
 import logistics.validacion.ValidadorFraude;
 import logistics.validacion.ValidadorStock;
@@ -35,8 +36,8 @@ public class ValidacionPedidoTest {
 
         ValidadorStock stock = new ValidadorStock(false);
 
-        IllegalArgumentException excepcion = assertThrows(
-                IllegalArgumentException.class,
+        ValidacionPedidoException excepcion = assertThrows(
+                ValidacionPedidoException.class,
                 () -> stock.validar(pedido)
         );
 
@@ -47,11 +48,12 @@ public class ValidacionPedidoTest {
     void pedidoConMontoSospechosoEsRechazado() {
         Pedido pedido = new Pedido("P012");
         pedido.setTotal(new BigDecimal("20000"));
+        pedido.setHistorialCliente(false);
 
         ValidadorFraude fraude = new ValidadorFraude(new BigDecimal("10000"));
 
-        IllegalArgumentException excepcion = assertThrows(
-                IllegalArgumentException.class,
+        ValidacionPedidoException excepcion = assertThrows(
+                ValidacionPedidoException.class,
                 () -> fraude.validar(pedido)
         );
 
@@ -65,11 +67,22 @@ public class ValidacionPedidoTest {
 
         ValidadorCobertura cobertura = new ValidadorCobertura(Set.of("Cali", "Bogota"));
 
-        IllegalArgumentException excepcion = assertThrows(
-                IllegalArgumentException.class,
+        ValidacionPedidoException excepcion = assertThrows(
+                ValidacionPedidoException.class,
                 () -> cobertura.validar(pedido)
         );
 
         assertTrue(excepcion.getMessage().contains("Zona sin cobertura"));
+    }
+
+    @Test
+    void clienteConHistorialPuedeSuperarElUmbral() {
+        Pedido pedido = new Pedido("P014");
+        pedido.setTotal(new BigDecimal("20000"));
+        pedido.setHistorialCliente(true);
+
+        ValidadorFraude fraude = new ValidadorFraude(new BigDecimal("10000"));
+
+        assertDoesNotThrow(() -> fraude.validar(pedido));
     }
 }

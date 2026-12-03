@@ -3,6 +3,7 @@ package logistics.comandos;
 import logistics.domain.Pedido;
 
 public class CambiarDireccionCommand implements ComandoPedido {
+
     private final Pedido pedido;
     private final String nuevaDireccion;
     private String direccionAnterior;
@@ -12,12 +13,41 @@ public class CambiarDireccionCommand implements ComandoPedido {
         this.nuevaDireccion = nuevaDireccion;
     }
 
+    @Override
     public void ejecutar() {
-        System.out.println("Cambiando direccion a: " + nuevaDireccion);
+        validarModificacion();
+        validarNuevaDireccion();
+
+        direccionAnterior = pedido.getDestino();
+        pedido.setDestino(nuevaDireccion);
     }
 
+    @Override
     public void undo() {
-        System.out.println("Revirtiendo cambio de direccion");
+        if (direccionAnterior == null) {
+            throw new IllegalStateException(
+                "No se puede deshacer un cambio de dirección que nunca fue aplicado."
+            );
+        }
+
+        pedido.setDestino(direccionAnterior);
+        direccionAnterior = null;
+    }
+
+    private void validarModificacion() {
+        if (!pedido.getEstado().permiteModificacion()) {
+            throw new IllegalStateException(
+                "No se puede cambiar la dirección de un pedido en estado "
+                    + pedido.getEstado().nombre() + "."
+            );
+        }
+    }
+
+    private void validarNuevaDireccion() {
+        if (nuevaDireccion == null || nuevaDireccion.isBlank()) {
+            throw new IllegalArgumentException(
+                "La nueva dirección no puede estar vacía."
+            );
+        }
     }
 }
-

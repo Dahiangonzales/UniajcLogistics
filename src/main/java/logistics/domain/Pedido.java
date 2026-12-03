@@ -1,24 +1,34 @@
 package logistics.domain;
 
+import logistics.domain.envio.EnvioEstandar;
 import logistics.domain.envio.EstrategiaEnvio;
-import logistics.observadores.PedidoObserver;
 import logistics.domain.states.PendienteState;
+import logistics.observadores.PedidoObserver;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
+
     private final String id;
-    private EstadoPedidoState estado = new PendienteState();
+    private EstadoPedidoState estado;
     private EstrategiaEnvio estrategiaEnvio;
-    private BigDecimal total = BigDecimal.ZERO;
-    private boolean stockDisponible = true;
-    private String destino = "Cali";
-    private final List<PedidoObserver> observadores = new ArrayList<>();
+    private BigDecimal total;
+    private boolean stockDisponible;
+    private boolean historialCliente;
+    private String destino;
+    private final List<PedidoObserver> observadores;
 
     public Pedido(String id) {
         this.id = id;
+        this.estado = new PendienteState();
+        this.estrategiaEnvio = new EnvioEstandar();
+        this.total = BigDecimal.ZERO;
+        this.stockDisponible = true;
+        this.historialCliente = false;
+        this.destino = "Cali";
+        this.observadores = new ArrayList<>();
     }
 
     public String getId() {
@@ -45,6 +55,14 @@ public class Pedido {
         this.stockDisponible = stockDisponible;
     }
 
+    public boolean tieneHistorialCliente() {
+        return historialCliente;
+    }
+
+    public void setHistorialCliente(boolean historialCliente) {
+        this.historialCliente = historialCliente;
+    }
+
     public String getDestino() {
         return destino;
     }
@@ -53,10 +71,13 @@ public class Pedido {
         this.destino = destino;
     }
 
+    public EstrategiaEnvio getEstrategiaEnvio() {
+        return estrategiaEnvio;
+    }
+
     public void cambiarEstado(EstadoPedidoState nuevoEstado) {
-        EstadoPedidoState anterior = this.estado;
         this.estado = nuevoEstado;
-        notificar(anterior, nuevoEstado);
+        nuevoEstado.alEntrar(this);
     }
 
     public void cambiarEstrategiaEnvio(EstrategiaEnvio estrategia) {
@@ -67,13 +88,41 @@ public class Pedido {
         return estrategiaEnvio.calcularTarifa(this);
     }
 
+    public BigDecimal calcularTotalConEnvio() {
+        return total.add(calcularEnvio());
+    }
+
     public void suscribir(PedidoObserver observador) {
         observadores.add(observador);
     }
 
-    private void notificar(EstadoPedidoState anterior, EstadoPedidoState nuevo) {
+    public void notificarPago() {
         for (PedidoObserver observador : observadores) {
-            observador.actualizar(this, anterior, nuevo);
+            observador.alPagar(this);
+        }
+    }
+
+    public void notificarPreparacion() {
+        for (PedidoObserver observador : observadores) {
+            observador.alPreparar(this);
+        }
+    }
+
+    public void notificarEnvio() {
+        for (PedidoObserver observador : observadores) {
+            observador.alEnviar(this);
+        }
+    }
+
+    public void notificarEntrega() {
+        for (PedidoObserver observador : observadores) {
+            observador.alEntregar(this);
+        }
+    }
+
+    public void notificarCancelacion() {
+        for (PedidoObserver observador : observadores) {
+            observador.alCancelar(this);
         }
     }
 

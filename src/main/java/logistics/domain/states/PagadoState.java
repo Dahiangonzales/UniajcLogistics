@@ -1,23 +1,54 @@
 package logistics.domain.states;
 
-import logistics.domain.*;
+import logistics.domain.EstadoPedidoState;
+import logistics.domain.Pedido;
 import logistics.domain.excepciones.TransicionInvalidaException;
 
 public class PagadoState implements EstadoPedidoState {
-    public void pagar(Pedido pedido) {
-        throw new TransicionInvalidaException("El pedido ya esta pagado");
+
+    @Override
+    public void alEntrar(Pedido pedido) {
+        pedido.notificarPago();
     }
+
+    @Override
+    public void pagar(Pedido pedido) {
+        throw new TransicionInvalidaException(
+            "El pedido ya ha sido pagado."
+        );
+    }
+
+    @Override
     public void preparar(Pedido pedido) {
         pedido.cambiarEstado(new EnPreparacionState());
     }
+
+    @Override
     public void enviar(Pedido pedido) {
-        throw new TransicionInvalidaException("Debe prepararse antes de enviarse");
+        throw new TransicionInvalidaException(
+            "No se puede enviar un pedido que no está en preparación."
+        );
     }
+
+    @Override
     public void entregar(Pedido pedido) {
-        throw new TransicionInvalidaException("Transicion no permitida");
+        throw new TransicionInvalidaException(
+            "No se puede entregar un pedido que no ha sido enviado."
+        );
     }
+
+    @Override
     public void cancelar(Pedido pedido) {
         pedido.cambiarEstado(new CanceladoState());
     }
-}
 
+    @Override
+    public boolean permiteModificacion() {
+        return true;
+    }
+
+    @Override
+    public String nombre() {
+        return "Pagado";
+    }
+}

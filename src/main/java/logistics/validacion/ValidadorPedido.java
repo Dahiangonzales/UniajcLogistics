@@ -1,8 +1,10 @@
 package logistics.validacion;
 
 import logistics.domain.Pedido;
+import logistics.domain.excepciones.ValidacionPedidoException;
 
 public abstract class ValidadorPedido {
+
     private ValidadorPedido siguiente;
 
     public ValidadorPedido conectarCon(ValidadorPedido siguiente) {
@@ -12,14 +14,15 @@ public abstract class ValidadorPedido {
 
     public void validar(Pedido pedido) {
         if (!esValido(pedido)) {
-            throw new IllegalArgumentException(motivoRechazo(pedido));
+            throw new ValidacionPedidoException(motivoRechazo(pedido));
         }
+
         if (siguiente != null) {
             siguiente.validar(pedido);
         }
     }
 
     protected abstract boolean esValido(Pedido pedido);
+
     protected abstract String motivoRechazo(Pedido pedido);
 }
-
