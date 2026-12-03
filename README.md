@@ -14,11 +14,11 @@ Prototipo funcional de un motor de procesamiento de pedidos para una plataforma 
 
 ### Diagrama de clases
 
-![Diagrama de clases UML del sistema UNIAJC Logistics Core](docs/diagrama-clases.png)
+![Diagrama de clases UML de UNIAJC Logistics Core](docs/diagrama%20clases.png)
 
 ### Diagrama de secuencia
 
-![Diagrama de secuencia del procesamiento de un pedido](docs/diagrama-secuencia.png)
+![Diagrama de secuencia del procesamiento de un pedido](docs/diagrama%20secuencia.png)
 
 ## Tecnologías
 
@@ -42,4 +42,3 @@ El proyecto cuenta con 40 pruebas unitarias que cubren el ciclo de vida del pedi
 Tests run: 40, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
-
