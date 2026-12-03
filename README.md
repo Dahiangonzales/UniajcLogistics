@@ -1,14 +1,29 @@
 # UNIAJC Logistics Core
-Prototipo del motor de procesamiento de pedidos con patrones de comportamiento GoF.
 
-## Ejecucion
-```bash
-mvn test
-```
+Proyecto de Ingeniería de Software II que implementa un motor de procesamiento de pedidos aplicando patrones de diseño de comportamiento.
 
 ## Patrones implementados
-- Chain of Responsibility
-- State
-- Strategy
-- Observer
-- Command
+
+- Chain of Responsibility: validación de stock, fraude y cobertura logística.
+- State: ciclo de vida del pedido.
+- Strategy: cálculo dinámico de tarifas de envío.
+- Observer: notificaciones, alistamiento en bodega y auditoría.
+- Command: operaciones reversibles de descuento y cambio de dirección.
+
+## Ejecución
+
+```bat
+mvn clean test
+```
+
+## Resultado de pruebas
+
+```text
+Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+## Diagramas
+
+- [Diagrama de clases](docs/diagrama-clases.png)
+- [Diagrama de secuencia](docs/diagrama-secuencia.png)
