@@ -1,18 +1,19 @@
 package logistics;
 
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+
 import logistics.domain.Pedido;
 import logistics.domain.envio.EnvioEstandar;
 import logistics.domain.envio.EnvioExpress;
 import logistics.domain.envio.EnvioInternacional;
 import logistics.domain.envio.EstrategiaEnvio;
 import logistics.domain.envio.RetiroEnPunto;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class EstrategiaEnvioTest {
 
@@ -118,5 +119,33 @@ public class EstrategiaEnvioTest {
             0,
             new BigDecimal("33800.00").compareTo(pedido.calcularEnvio())
         );
+    }
+
+    @Test
+    void sePuedeCambiarLaEstrategiaAntesDelPago() {
+        Pedido pedido = new Pedido("P-312");
+
+        pedido.cambiarEstrategiaEnvio(new EnvioExpress());
+        pedido.cambiarEstrategiaEnvio(new RetiroEnPunto());
+
+        assertEquals(
+            0,
+            new BigDecimal("5000").compareTo(pedido.calcularEnvio())
+        );
+    }
+
+    @Test
+    void noSePuedeCambiarLaEstrategiaDespuesDelPago() {
+        Pedido pedido = new Pedido("P-313");
+        pedido.cambiarEstrategiaEnvio(new EnvioEstandar());
+        BigDecimal tarifaAntes = pedido.calcularEnvio();
+
+        pedido.pagar();
+
+        assertThrows(
+            IllegalStateException.class,
+            () -> pedido.cambiarEstrategiaEnvio(new EnvioExpress())
+        );
+        assertEquals(0, tarifaAntes.compareTo(pedido.calcularEnvio()));
     }
 }

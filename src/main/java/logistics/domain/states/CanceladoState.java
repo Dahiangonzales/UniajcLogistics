@@ -52,6 +52,13 @@ public class CanceladoState implements EstadoPedidoState {
     }
 
     @Override
+    public void validarCambioDeEnvio() {
+        throw new IllegalStateException(
+            "No se puede cambiar la modalidad de envío porque el pedido está cancelado."
+        );
+    }
+
+    @Override
     public String nombre() {
         return "Cancelado";
     }

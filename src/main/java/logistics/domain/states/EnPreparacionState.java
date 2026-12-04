@@ -47,6 +47,13 @@ public class EnPreparacionState implements EstadoPedidoState {
     }
 
     @Override
+    public void validarCambioDeEnvio() {
+        throw new IllegalStateException(
+            "No se puede cambiar la modalidad de envío porque el pedido ya fue pagado."
+        );
+    }
+
+    @Override
     public String nombre() {
         return "En Preparación";
     }

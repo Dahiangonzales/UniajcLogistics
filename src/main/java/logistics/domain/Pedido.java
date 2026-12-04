@@ -1,13 +1,13 @@
 package logistics.domain;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 import logistics.domain.envio.EnvioEstandar;
 import logistics.domain.envio.EstrategiaEnvio;
 import logistics.domain.states.PendienteState;
 import logistics.observadores.PedidoObserver;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Pedido {
 
@@ -108,6 +108,7 @@ public class Pedido {
     }
 
     public void cambiarEstrategiaEnvio(EstrategiaEnvio estrategia) {
+        estado.validarCambioDeEnvio();
         this.estrategiaEnvio = estrategia;
     }
 

@@ -5,6 +5,7 @@ import java.util.Set;
 
 import logistics.domain.Pedido;
 import logistics.domain.envio.EnvioExpress;
+import logistics.domain.excepciones.ValidacionPedidoException;
 import logistics.observadores.AuditoriaLogger;
 import logistics.observadores.BodegaListener;
 import logistics.observadores.ClienteNotificador;
@@ -30,7 +31,12 @@ public class Application {
         ValidadorCobertura validadorCobertura = new ValidadorCobertura(Set.of("Cali", "Bogota"));
 
         validadorStock.conectarCon(validadorFraude).conectarCon(validadorCobertura);
-        validadorStock.validar(pedido);
+        try {
+            validadorStock.validar(pedido);
+        } catch (ValidacionPedidoException excepcion) {
+            System.out.println("Pedido rechazado: " + excepcion.getMessage());
+            return;
+        }
 
         pedido.cambiarEstrategiaEnvio(new EnvioExpress());
         System.out.println("Total con envío: " + pedido.calcularTotalConEnvio());

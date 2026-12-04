@@ -16,5 +16,7 @@ public interface EstadoPedidoState {
 
     void validarModificable();
 
+    void validarCambioDeEnvio();
+
     String nombre();
 }

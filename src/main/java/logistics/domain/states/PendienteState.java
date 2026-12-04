@@ -47,6 +47,11 @@ public class PendienteState implements EstadoPedidoState {
     }
 
     @Override
+    public void validarCambioDeEnvio() {
+        // Antes del pago se puede cambiar la modalidad de envío.
+    }
+
+    @Override
     public String nombre() {
         return "Pendiente";
     }
