@@ -14,13 +14,13 @@ Prototipo funcional de un motor de procesamiento de pedidos para una plataforma 
 
 ### Diagrama de clases
 
-![Diagrama de clases](docs/diagrama%20clases.drawio.png)
+![Diagrama de clases](docs/clases%20diagrama.drawio.png)
 
 *Figura 1. Diagrama de clases de UNIAJC Logistics Core.*
 
 ### Diagrama de secuencia
 
-![Diagrama de secuencia](docs/diagrama%20secuencia.drawio.png)
+![Diagrama de secuencia](docs/secuncia%20diagrama.drawio.png)
 
 *Figura 2. Diagrama de secuencia del procesamiento de un pedido.*
 
